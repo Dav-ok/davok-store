@@ -9,7 +9,7 @@ let products = [];
 try { products = JSON.parse(fs.readFileSync('products.json','utf8')); }
 catch(e){
   products = [
-    { name: "Dav-ok Hoodie", price: 15000, emoji: "👕" },
+    { name: "Dav-ok Hoodie", price: 16000, emoji: "👕" },
     { name: "Dav-ok Cap", price: 7000, emoji: "🧢" },
     { name: "Dav-ok Sneakers", price: 25000, emoji: "👟" }
   ];
@@ -20,9 +20,14 @@ function save(){
 }
 
 app.get('/', (req,res)=>{
-  const list = products.map((p,i)=>`
+  const list = products.map((p,i)=>{
+    const msg = encodeURIComponent(`Hi Dav-ok, I want ${p.name} ₦${p.price}`);
+    const waLink = `https://wa.me/2347088235125?text=${msg}`;
+    return `
     <div style="border:1px solid #ddd; padding:10px; margin:10px;">
       <b>${p.emoji} ${p.name}</b> - ₦${p.price}
+      <br><br>
+      <a href="${waLink}" target="_blank" style="background:#25D366; color:white; padding:8px 12px; text-decoration:none; border-radius:5px;">Buy on WhatsApp</a>
       <form action="/delete" method="POST" style="display:inline;">
         <input type="hidden" name="index" value="${i}">
         <button>Delete</button>
@@ -31,7 +36,7 @@ app.get('/', (req,res)=>{
         <button>Edit</button>
       </form>
     </div>
-  `).join('');
+  `}).join('');
   res.send(`
     <h1>Dav-ok Store</h1>
     <form action="/add" method="POST">
