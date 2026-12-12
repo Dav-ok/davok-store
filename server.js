@@ -71,6 +71,7 @@ app.get('/edit/:index', (req,res)=>{
     <form action="/edit/${i}" method="POST">
       <input name="name" value="${p.name}" required>
       <input name="price" value="${p.price}" type="number" required>
+      <input name="image" value="${p.image || ''}" placeholder="Image URL">
       <button>Save Edit</button>
     </form>
     <a href="/">Back</a>
@@ -79,7 +80,7 @@ app.get('/edit/:index', (req,res)=>{
 
 app.post('/edit/:index', (req,res)=>{
   const i = req.params.index;
-  products[i] = { name: req.body.name, price: Number(req.body.price), emoji: products[i].emoji };
+  products[i] = { name: req.body.name, price: req.body.price, image: req.body.image, emoji: "📦" };
   save();
   res.redirect('/');
 });
