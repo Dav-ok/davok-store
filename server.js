@@ -26,6 +26,7 @@ app.get('/', (req,res)=>{
     const waLink = `https://wa.me/2347088235125?text=${msg}`;
     return `
     <div style="border:1px solid #ddd; padding:10px; margin:10px;">
+    ${p.image ? `<img src="${p.image}" style="width:100%; height:180px; object-fit:cover; border-radius:8px;">` : ''}
       <b>${p.emoji} ${p.name}</b> - ₦${p.price}
       <br><br>
       <a href="${waLink}" target="_blank" style="background:#25D366; color:white; padding:8px 12px; text-decoration:none; border-radius:5px;">Buy on WhatsApp</a>
@@ -43,6 +44,7 @@ app.get('/', (req,res)=>{
     <form action="/add" method="POST">
       <input name="name" placeholder="Product name" required>
       <input name="price" placeholder="Price" type="number" required>
+      <input name="image" placeholder="Image URL (postimg link)" style="padding:10px; width:100%; margin:5px 0;">
       <button>Add Product</button>
     </form>
     ${list}
