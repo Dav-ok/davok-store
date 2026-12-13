@@ -13,8 +13,8 @@ let products = [
   {name: "Chicken drinker", price: "2500", image: "https://i.postimg.cc/Y95y1JTb/20261212-111516.jpg", emoji: "📦"},
   {name: "Chicken Nipple drinker", price: "1500", image: "https://i.postimg.cc/J4B2z4DN/20261212-111625.jpg", emoji: "📦"},
   {name: "Chicken transport cage", price: "40000", image: "https://i.postimg.cc/Jhhgm3bz/20261212-111538.jpg", emoji: "📦"},
-  {name: "3.2m battery cage", price: "350000", image: "", emoji: "📦"},
-  {name: "1.2m battery cage", price: "150000", image: "", emoji: "📦"},
+  {name: "3.2m battery cage", price: "350000", image: "https://i.postimg.cc/wTS0tBwZ/20261015-133946.jpg", emoji: "📦"},
+  {name: "1.2m battery cage", price: "150000", image: "https://i.postimg.cc/SN5tWdxf/20261014-125859.jpg", emoji: "📦"},
 ];
 
 
