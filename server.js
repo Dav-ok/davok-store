@@ -6,19 +6,17 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.urlencoded({ extended: true }));
 
-let products = [];
-try { products = JSON.parse(fs.readFileSync('products.json','utf8')); }
-catch(e){
-  products = [
-    { name: "Dav-ok Hoodie", price: 16000, emoji: "👕" },
-    { name: "Dav-ok Cap", price: 7000, emoji: "🧢" },
-    { name: "Dav-ok Sneakers", price: 25000, emoji: "👟" }
-  ];
-}
+let products = [
+  {name: "Dav-ok Hoodie", price: "16000", image: "https://i.postimg.cc/qqk6ZGhQ/Screenshot-20261130-222007-Google.jpg", emoji: "📦"},
+  {name: "Dav-ok Cap", price: "7000", image: "", emoji: "📦"},
+  {name: "Dav-ok Sneakers", price: "25000", image: "", emoji: "📦"},
+  {name: "Chicken drinker", price: "2500", image: "https://i.postimg.cc/Y95y1JTb/20261212-111516.jpg", emoji: "📦"},
+  {name: "Chicken Nipple drinker", price: "1500", image: "https://i.postimg.cc/J4B2z4DN/20261212-111625.jpg", emoji: "📦"},
+  {name: "Chicken transport cage", price: "40000", image: "https://i.postimg.cc/Jhhgm3bz/20261212-111538.jpg", emoji: "📦"},
+  {name: "3.2m battery cage", price: "350000", image: "", emoji: "📦"},
+  {name: "1.2m battery cage", price: "150000", image: "", emoji: "📦"},
+];
 
-function save(){
-  fs.writeFileSync('products.json', JSON.stringify(products,null,2));
-}
 
 app.get('/', (req,res)=>{
   const list = products.map((p,i)=>{
@@ -52,14 +50,14 @@ app.get('/', (req,res)=>{
 });
 
 app.post('/add',(req,res)=>{
-  products.push({name: req.body.name, price: Number(req.body.price), emoji: "🛍️"});
-  save();
+  products.push({name: req.body.name, price: Number(req.body.price), image: req.body.image, emoji: "🛍️"});
+  
   res.redirect('/');
 });
 
 app.post('/delete',(req,res)=>{
   products.splice(req.body.index, 1);
-  save();
+  
   res.redirect('/');
 });
 
