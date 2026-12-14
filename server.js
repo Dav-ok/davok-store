@@ -8,15 +8,14 @@ app.use(express.urlencoded({ extended: true }));
 
 let products = [
   {name: "Dav-ok Hoodie", price: "16000", image: "https://i.postimg.cc/qqk6ZGhQ/Screenshot-20261130-222007-Google.jpg", emoji: "📦"},
-  {name: "Dav-ok Cap", price: "7000", image: "", emoji: "📦"},
-  {name: "Dav-ok Sneakers", price: "25000", image: "", emoji: "📦"},
+  {name: "Dav-ok Cap", price: "7000", image: "https://i.postimg.cc/sDPMDcw7/20261214-085219.jpg", emoji: "📦"},
+  {name: "Dav-ok Sneakers", price: "25000", image: "https://i.postimg.cc/4y73gvnc/20261214-085341.jpg", emoji: "📦"},
   {name: "Chicken drinker", price: "2500", image: "https://i.postimg.cc/Y95y1JTb/20261212-111516.jpg", emoji: "📦"},
   {name: "Chicken Nipple drinker", price: "1500", image: "https://i.postimg.cc/J4B2z4DN/20261212-111625.jpg", emoji: "📦"},
   {name: "Chicken transport cage", price: "40000", image: "https://i.postimg.cc/Jhhgm3bz/20261212-111538.jpg", emoji: "📦"},
   {name: "3.2m battery cage", price: "350000", image: "https://i.postimg.cc/wTS0tBwZ/20261015-133946.jpg", emoji: "📦"},
   {name: "1.2m battery cage", price: "150000", image: "https://i.postimg.cc/SN5tWdxf/20261014-125859.jpg", emoji: "📦"},
 ];
-
 
 app.get('/', (req,res)=>{
   const list = products.map((p,i)=>{
